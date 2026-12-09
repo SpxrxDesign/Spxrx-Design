@@ -1,0 +1,11 @@
+CODE COMPLET DU SITE — spxd.fr
+
+Le dossier spxd.fr/ contient le code source du site, ses vues, contrôleurs, modèles, scripts, styles, images publiques, fichiers d’installation et le .htaccess configuré pour spxd.fr. L’ancien domaine redirige vers le nouveau en conservant les chemins, avec le bandeau d’information.
+
+Mise en ligne :
+- Décompresse le contenu du dossier spxd.fr/ dans la racine du site spxd.fr.
+- Le fichier defines.php n’est volontairement pas inclus : il contient les identifiants privés de la base et des services. Sur un site déjà installé, conserve le defines.php actuel et vérifie que SITE_DOMAIN vaut spxd.fr. Pour une installation neuve, copie defines.example.php vers defines.php et renseigne les variables SPX_* dans Plesk.
+- Les contenus privés de storage/ et les fichiers des clients dans uploads/ ne sont pas inclus. Sur un site existant, ne remplace ni ne supprime ces dossiers : conserve les données déjà présentes. L’archive inclut les règles .htaccess de protection de ces dossiers.
+- Configure le DNS de spxd.fr et son certificat HTTPS dans Plesk. La redirection depuis l’ancien domaine nécessite que celui-ci pointe encore vers l’hébergement et que son HTTPS fonctionne.
+
+Le code PHP n’a pas pu être contrôlé par php -l dans cet environnement, car PHP n’y est pas installé. Cette archive est le code du site, pas une sauvegarde des données ni de la base de données.

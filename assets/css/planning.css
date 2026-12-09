@@ -1,0 +1,58 @@
+/* SpxrxDesign — planning public (views/partPlanning.php). Utilisé par le site, l'espace client et l'admin. */
+.planning { display: flex; flex-direction: column; gap: 18px; padding: clamp(20px, 2.6vw, 28px); border: 1.5px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+.planning-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.planning-title { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(20px, 2.2vw, 28px); line-height: 1; letter-spacing: -.01em; }
+.planning .dispo { margin: 0; }
+.planning-facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.planning-facts > div { padding: 14px 16px 2px 0; }
+.planning-facts > div + div { padding-left: 16px; border-left: 1px solid var(--line); }
+.planning-facts dt { font-family: var(--mono); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.planning-facts dd { margin: 4px 0 0; font-weight: 700; font-size: 17px; line-height: 1.3; }
+.planning-facts dd small { font-weight: 500; color: var(--muted); font-size: 14px; }
+
+.planning-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; }
+.pd { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); }
+.pd-w { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.pd-n { font-family: var(--display); font-stretch: 125%; font-weight: 900; font-size: 18px; line-height: 1; }
+.pd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; }
+.pd-last .pd-dot { background: var(--warn); }
+.pd-full .pd-dot { background: var(--danger); }
+.pd-off .pd-dot { background: var(--muted); }
+.planning-days .pd-full { background: var(--danger-bg); border-color: transparent; }
+.planning-days .pd-off { opacity: .45; border-style: dashed; }
+.planning-days .pd-today { border-color: var(--pink); box-shadow: inset 0 -3px 0 var(--pink); }
+
+.planning-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+.planning-legend li { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Version carte (colonne de droite) : 7 jours par ligne */
+.planning-compact { border-color: var(--line); padding: 20px; gap: 14px; }
+.planning-compact .planning-title { font-size: 17px; font-weight: 800; }
+.planning-compact .planning-facts { grid-template-columns: 1fr; }
+.planning-compact .planning-facts > div { padding: 10px 0 0; }
+.planning-compact .planning-facts > div + div { padding-left: 0; border-left: 0; }
+.planning-compact .planning-facts dd { font-size: 15px; }
+.planning-compact .planning-days { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.planning-compact .pd { padding: 7px 0 8px; border-radius: 10px; }
+.planning-compact .pd-n { font-size: 15px; }
+.planning-compact .pd-w { font-size: 9.5px; }
+
+@media (max-width: 900px) { .planning-days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 420px) {
+  .planning-facts { grid-template-columns: 1fr; }
+  .planning-facts > div + div { padding-left: 0; border-left: 0; }
+  .planning-days { gap: 4px; }
+  .pd { padding: 7px 0 8px; border-radius: 10px; }
+  .pd-n { font-size: 15px; }
+  .pd-w { font-size: 9.5px; }
+}
+
+/* Liste d'attente (planning complet) */
+.waitlist { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.waitlist label small { display: block; color: var(--muted); font-weight: 500; font-size: 14px; }
+.waitlist-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.waitlist-row input { flex: 1 1 200px; min-height: 48px; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; }
+.waitlist-row input:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 77, 166, .2); }
+.waitlist-row .btn { flex: none; }
+.planning .alert { margin: 0; }
+@media (max-width: 420px) { .waitlist-row .btn { width: 100%; } }

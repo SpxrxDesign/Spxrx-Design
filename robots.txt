@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /fr/Compte
+Disallow: /en/Compte
+Disallow: /fr/Espace
+Disallow: /en/Espace
+Disallow: /fr/Messages
+Disallow: /en/Messages
+Disallow: /fr/Facture
+Disallow: /en/Facture
+Disallow: /fr/Admin
+Disallow: /en/Admin
+Disallow: /fr/Api
+Disallow: /en/Api
+Disallow: /fr/Verification
+Disallow: /en/Verification
+
+Disallow: /fr/Preferences
+Disallow: /en/Preferences
+
+Sitemap: https://spxd.fr/sitemap.xml

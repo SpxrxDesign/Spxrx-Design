@@ -1,0 +1,49 @@
+RewriteEngine on
+# Migration du domaine historique vers le domaine principal.
+# Le chemin (dont /fr) et les paramètres existants sont conservés.
+RewriteCond %{HTTP_HOST} ^spxrxdesign\.sanna\.studio$ [NC]
+RewriteRule ^ https://spxd.fr%{REQUEST_URI}?ancienne_adresse=1 [R=301,L,NE,QSA]
+
+# HTTPS et domaine canonique, y compris les ressources statiques.
+# Proxy TLS de confiance uniquement : SPX_TRUST_PROXY=1 dans Apache et PHP.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:SPX_TRUST_PROXY} !=1
+RewriteRule ^ https://spxd.fr%{REQUEST_URI} [R=308,L,NE]
+RewriteCond %{HTTP_HOST} !^spxd\.fr$ [NC]
+RewriteRule ^ https://spxd.fr%{REQUEST_URI} [R=308,L,NE]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+RewriteRule ^(tests|tools|docs)(/|$) - [F,L,NC]
+RewriteRule \.md$ - [F,L,NC]
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Bloque l'accès direct aux dossiers internes
+RewriteRule ^(controllers|models|views|languages|install|storage|discord-bot)(/|$) - [F,L]
+RewriteRule ^(defines|cron)\.php$ - [F,L,NC]
+# Ancienne version, archives et fichiers internes : jamais publics (ni pour Google)
+RewriteRule ^v1(/|$) - [F,L]
+RewriteRule (^|/)[^/]+\.(zip|sql|md|log|bak|ini|env|yml|yaml|tar|gz|7z)$ - [F,L,NC]
+
+# SEO : robots.txt fixe, sitemap généré à partir des projets
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
+
+Options -Indexes

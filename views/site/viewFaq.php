@@ -1,0 +1,12 @@
+<?php $en=functions::lang()==='en'; $s=$settings;
+$faqs=[
+ [$en?'How do I order?':'Comment commander ?', $en?'Send an initial request without an account. Describe the graphics you need and your preferred deadline. The client area is available for ongoing conversations.':'Envoie une première demande sans compte en décrivant les visuels souhaités et ton échéance. L’espace client permet ensuite de poursuivre les échanges.'],
+ [$en?'How long does it take?':'Quels sont les délais ?',functions::setting($s,'faq_delai') ?: ($en?'The deadline is confirmed after reviewing your brief and availability.':'Le délai est confirmé selon ton projet et les disponibilités.')],
+ [$en?'How many revisions?':'Combien de retouches ?',functions::setting($s,'faq_retouches') ?: ($en?'The included revisions are confirmed with the selected package.':'Les retouches incluses sont précisées dans le forfait et la proposition.')],
+ [$en?'What files will I receive?':'Quels fichiers vais-je recevoir ?', $en?'Formats depend on the package and the agreed deliverables. Confirm dimensions, social media versions and source files before ordering.':'Les formats dépendent du forfait et des livrables convenus. Confirme les dimensions, les déclinaisons et les fichiers sources avant de commander.'],
+ [$en?'How does payment work?':'Comment fonctionne le paiement ?',functions::setting($s,'faq_paiement') ?: ($en?'The amount and payment terms are confirmed before work starts.':'Le montant et les modalités sont confirmés avant le début du travail.')],
+ [$en?'Can I request a custom project?':'Je peux demander du sur mesure ?', $en?'Yes. Include your references, preferred style and intended use so the proposal can be tailored to your needs.':'Oui. Précise tes références, le style recherché et les usages prévus pour recevoir une proposition adaptée.']
+]; ?>
+<section class="page-hero wrap"><span class="kicker">FAQ</span><h1 class="page-title"><?= $en?'Your questions':'Tes questions' ?><span class="outline">.</span></h1><p class="lead"><?= $en?'Everything you need before getting started.':'Les infos utiles avant de commencer.' ?></p></section>
+<section class="wrap section-tight faq-v1"><?php foreach($faqs as [$q,$a]): ?><details><summary><?= functions::e($q) ?></summary><p><?= nl2br(functions::e($a)) ?></p></details><?php endforeach; ?></section>
+<section class="section wrap"><a class="btn btn-pink" href="<?= functions::url('Contact') ?>"><?= $en?'Tell me about your project':'Parlons de ton projet' ?></a></section>

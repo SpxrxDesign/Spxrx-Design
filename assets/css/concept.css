@@ -1,0 +1,45 @@
+/* SpxrxDesign — page Concept team (views/site/viewConcept.php). Couleurs de l'équipe : #FD76FF, #FB7BE8, #F5ABFA. */
+.concept-hero .lead { max-width: 64ch; }
+.concept-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.concept-chips li { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); font-family: var(--mono); font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.concept-logo { margin: 0; border-radius: var(--radius); overflow: hidden; background: #000; border: 1.5px solid var(--line); }
+.concept-logo img { width: 100%; height: auto; }
+.concept-block .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.concept-note { color: var(--muted); max-width: 60ch; margin: -12px 0 24px; }
+
+.swatches-c { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.swatches-c li { display: flex; flex-direction: column; border-radius: var(--radius-sm); overflow: hidden; border: 1.5px solid var(--line); background: var(--surface); }
+.sw-color { display: block; aspect-ratio: 4 / 3; background: var(--c); }
+.sw-info { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px 4px; }
+.sw-info strong { font-family: var(--mono); font-size: 16px; }
+.sw-info span { color: var(--muted); font-size: 14px; }
+.sw-copy { align-self: flex-start; margin: 8px 14px 14px; min-height: 36px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; color: var(--text); font-weight: 700; font-size: 13px; }
+.sw-copy:hover, .sw-copy.ok { background: var(--pink); border-color: var(--pink); color: var(--ink); }
+
+.fonts-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; }
+.font-c { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--radius); background: #222; color: #fff; border: 1.5px solid var(--line); }
+.font-c img { width: 100%; height: auto; border-radius: 10px; }
+.font-c-name { font-weight: 800; font-size: 18px; display: flex; align-items: baseline; gap: 10px; }
+.font-c-name span { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #F5ABFA; }
+.lora-sample { flex: 1; font-family: "Lora", Georgia, serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 32px); line-height: 1.35; padding: 8px 4px; border-radius: 8px; outline: none; }
+.lora-sample:focus-visible { box-shadow: 0 0 0 3px #FD76FF; }
+.font-c-hint { font-size: 13px; color: #bdbdc6; }
+
+.logos-c { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.logos-c figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.logos-c img { width: 100%; height: auto; border-radius: var(--radius-sm); border: 1.5px solid var(--line); }
+.logos-c figcaption, .posters-c figcaption, .streams-c figcaption { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+.concept-wide { margin: 0; }
+.concept-wide img, .posters-c img, .streams-c img { width: 100%; height: auto; border-radius: var(--radius-sm); transition: transform .4s var(--ease); }
+.concept-wide a, .posters-c a, .streams-c a { display: block; border-radius: var(--radius-sm); overflow: hidden; }
+.concept-wide a:hover img, .posters-c a:hover img, .streams-c a:hover img { transform: scale(1.015); }
+.posters-c { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; max-width: 1100px; }
+.posters-c figure, .streams-c figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.streams-c { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+
+.concept-cta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; padding: clamp(24px, 4vw, 48px); border: 1.5px solid var(--line-strong); border-radius: var(--radius); }
+.concept-cta > div:first-child { display: flex; flex-direction: column; gap: 14px; max-width: 640px; }
+.concept-cta .display { font-size: clamp(30px, 4vw, 56px); }
+.concept-cta p { color: var(--muted); }
+@media (max-width: 520px) { .concept-cta .btn-lg { width: 100%; } }

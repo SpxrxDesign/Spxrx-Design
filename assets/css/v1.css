@@ -1,0 +1,21 @@
+/* SpxrxDesign v1 — collaborations, contact and privacy */
+.teams-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.team-logo{display:flex;align-items:center;justify-content:center;min-height:200px;padding:28px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.team-logo img{width:100%;max-width:220px;height:150px;object-fit:contain}.team-logo>span{font:800 64px var(--display);color:var(--accent-text)}
+.team-body{padding:24px;display:flex;flex-direction:column;gap:14px;flex:1}.team-body h2{font:800 clamp(22px,3vw,32px) var(--display);overflow-wrap:anywhere}.team-body p{margin:0;line-height:1.65}.team-services{color:var(--muted)}
+.team-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px}.team-links a{color:var(--accent-text);font-weight:700}
+.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:28px}.story-grid:empty{display:none}.story-grid section{border-top:2px solid var(--accent-text);padding:24px 0}.story-grid p{line-height:1.8;overflow-wrap:anywhere}
+.legal-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-block:28px;border-top:1px solid var(--line);font-size:14px}.legal-links a,.legal-links button{min-height:44px;display:inline-flex;align-items:center}
+.legal-copy{max-width:900px;line-height:1.85;overflow-wrap:anywhere;padding-bottom:80px}.legal-copy h2{font-size:24px;margin-top:36px}.legal-copy>div{white-space:normal}
+.faq-v1{max-width:900px}.faq-v1 details{border-top:1px solid var(--line);padding:24px 0}.faq-v1 summary{cursor:pointer;font-size:clamp(18px,3vw,24px);font-weight:700;min-height:44px}.faq-v1 p{color:var(--muted);line-height:1.8;margin-top:18px}
+.privacy-check{display:flex;gap:12px;align-items:flex-start;line-height:1.6}.privacy-check input{width:20px;height:20px;flex-shrink:0;margin-top:4px}.privacy-check a{text-decoration:underline}
+.privacy-panel{position:fixed;z-index:90;bottom:20px;left:20px;width:min(560px,calc(100% - 40px));padding:24px;background:var(--surface);color:var(--text);border:1px solid var(--line-strong);border-radius:18px;box-shadow:var(--shadow);max-height:calc(100dvh - 40px);overflow:auto}.privacy-panel[hidden]{display:none}.privacy-panel h2{font-size:21px;margin:0 0 12px}.privacy-panel p{line-height:1.6;margin:0 0 18px}.privacy-panel>a{display:inline-block;margin-top:14px;text-decoration:underline;font-size:14px}.privacy-actions{display:flex;gap:10px;flex-wrap:wrap}.privacy-actions .btn{flex:1;white-space:normal;min-height:48px;font-size:14px;padding:12px}
+.request-selection{padding:20px;border-left:3px solid var(--accent-text);background:var(--surface-2)}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid var(--accent-text);outline-offset:4px}
+input,textarea,select{max-width:100%}.guest-form textarea{resize:vertical}.guest-form .btn{min-height:48px}.contact-layout>*{min-width:0}.contact-aside li{margin-block:16px}.contact-aside hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+@media(max-width:900px){.teams-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.story-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.teams-grid{grid-template-columns:1fr}.team-logo{min-height:170px}.team-body{padding:20px}.privacy-panel{left:12px;bottom:12px;width:calc(100% - 24px);padding:20px}.legal-links{gap:8px 18px}.form-grid{grid-template-columns:1fr}.page-title{overflow-wrap:anywhere}.header-row{gap:8px}.brand{min-width:0}}
+@media(max-width:380px){.site-header .header-tools{gap:2px}.site-header .header-tools .icon-btn{min-width:36px;padding:6px}.site-header .brand{width:105px}.privacy-actions{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
+@media print{.site-header,.site-footer,.privacy-panel,.cart-drawer{display:none!important}.legal-copy{max-width:none}}

@@ -1,0 +1,5 @@
+# Aucun script ne s'exécute dans les uploads
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes
