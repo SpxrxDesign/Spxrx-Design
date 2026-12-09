@@ -26,6 +26,8 @@ class SettingManager extends Model {
         "pack3_name_en" => "Full identity", "pack3_items_en" => "Logo, banner and poster\nUnlimited (reasonable) revisions\nFull social media kit\nPriority turnaround",
         // Disponibilité pour les commandes (changée par /dispo sur Discord ou dans Admin → Textes)
         "availability" => "ouvert", "availability_note" => "", "availability_note_en" => "",
+        // Espace client : couper les profils publics sans supprimer les données existantes.
+        "profiles_enabled" => "1",
         // Forfait 4 (Streameur) : 49 € (prix donné par SpxrxDesign)
         "pack4_name" => "Streameur", "pack4_price" => "49 €", "pack4_items" => "1 logo / PDP\n1 bannière\n1 overlay Twitch statique\nPanels Twitch statiques",
         "pack4_name_en" => "Streamer", "pack4_items_en" => "1 logo / profile picture\n1 banner\n1 static Twitch overlay\nStatic Twitch panels",

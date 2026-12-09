@@ -18,7 +18,6 @@
             $back = $this->backUrl();
             $status = "invalide";
             if(!Session::checkCsrf($_POST["csrf"] ?? null) || trim((string) ($_POST["website"] ?? "")) !== "") $status = "expire";
-            elseif(!Turnstile::check()) $status = "captcha";
             else {
                 try { $status = (new Waitlist())->add((string) ($_POST["email"] ?? ""), functions::lang(), functions::ip()); }
                 catch(Throwable $e) { error_log("SpxrxDesign attente : ".$e->getMessage()); $status = "erreur"; }

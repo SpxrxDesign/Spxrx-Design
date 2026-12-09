@@ -6,11 +6,11 @@
 </section>
 <section class="wrap section-tight updates">
     <?php if(!$list): ?><p class="muted"><?= $t("Aucune mise à jour pour le moment.") ?></p><?php endif; ?>
-    <?php foreach($list as $u): ?>
+    <?php foreach($list as $u): $publishedAt = (string) ($u["published_at"] ?: $u["created_at"]); ?>
         <article class="update">
             <header>
                 <?php if($u["version"] !== ""): ?><span class="pill">v<?= functions::e($u["version"]) ?></span><?php endif; ?>
-                <time datetime="<?= functions::e(date("Y-m-d", strtotime($u["created_at"]))) ?>"><?= functions::e(date("d/m/Y", strtotime($u["created_at"]))) ?></time>
+                <time datetime="<?= functions::e(date("Y-m-d", strtotime($publishedAt))) ?>"><?= functions::e(date("d/m/Y", strtotime($publishedAt))) ?></time>
             </header>
             <h2><?= functions::e($u["title"]) ?></h2>
             <?php

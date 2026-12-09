@@ -18,7 +18,7 @@ if(file_exists($dest)) { fwrite(STDERR,"Un fichier privé existe déjà : aucune
 // __DIR__ in original defines must still resolve to the site's document root.
 $source=str_replace('__DIR__',var_export($root,true),$source);
 $source=str_replace("define('SITE_PATH', dirname(".var_export($root,true)."));", "define('SITE_PATH', ".var_export($root,true).");",$source);
-$secrets=['DB_HOST','DB_USER','DB_PASS','DB_NAME','DISCORD_BOT_TOKEN','DISCORD_BOT_SECRET','DISCORD_CLIENT_SECRET','DISCORD_WEBHOOK','DISCORD_UPDATES_WEBHOOK','DISCORD_BACKUP_WEBHOOK','TURNSTILE_SECRET_KEY','SMTP_HOST','SMTP_USER','SMTP_PASS','CRON_KEY'];
+$secrets=['DB_HOST','DB_USER','DB_PASS','DB_NAME','DISCORD_BOT_TOKEN','DISCORD_BOT_SECRET','DISCORD_CLIENT_SECRET','DISCORD_WEBHOOK','DISCORD_UPDATES_WEBHOOK','DISCORD_BACKUP_WEBHOOK','SMTP_HOST','SMTP_USER','SMTP_PASS','CRON_KEY'];
 foreach($secrets as $key) {
     $pattern="~define\\('".$key."',\\s*('(?:\\\\.|[^'\\\\])*'|[0-9]+)\\);~";
     $source=preg_replace_callback($pattern,fn($m)=>"define('".$key."', getenv('SPX_".$key."') !== false ? getenv('SPX_".$key."') : ".$m[1].");",$source);

@@ -33,8 +33,7 @@ $labels = [1 => "Décevant", 2 => "Moyen", 3 => "Bien", 4 => "Très bien", 5 => 
             <label class="field"><?= $t("Ton avis") ?>
                 <textarea name="body" rows="6" minlength="10" maxlength="700" required placeholder="<?= functions::e($t("Raconte ton expérience : la communication, le résultat, les délais…")) ?>" <?= $canReview ? "" : "disabled" ?>><?= functions::e($old["body"]) ?></textarea>
             </label>
-            <?= Turnstile::widget() ?>
-            <div class="avis-actions">
+                        <div class="avis-actions">
                 <button class="btn btn-pink" type="submit" <?= $canReview ? "" : "disabled" ?>><?= Icons::get("star") ?><?= $mine ? $t("Mettre à jour mon avis") : $t("Publier mon avis") ?></button>
             </div>
         </form>

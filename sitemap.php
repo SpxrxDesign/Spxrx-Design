@@ -28,7 +28,8 @@ try {
     }
 } catch(Throwable $e) { error_log("SpxrxDesign sitemap: ".$e->getMessage()); }
 try {
-    foreach((new ProfileManager())->sitemapProfiles() as $profile) {
+    $profilesEnabled = ((new SettingManager())->getAllSafe()["profiles_enabled"] ?? "1") === "1";
+    if($profilesEnabled) foreach((new ProfileManager())->sitemapProfiles() as $profile) {
         $pages[] = [(string) $profile["slug"], "weekly", "0.4", (string) $profile["updated_at"]];
     }
 } catch(Throwable $e) { error_log("SpxrxDesign profil sitemap: ".$e->getMessage()); }

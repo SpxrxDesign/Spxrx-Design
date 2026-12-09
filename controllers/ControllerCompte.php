@@ -60,31 +60,42 @@
             $flash = Session::flash();
             if($flash && $flash["type"] === "error") $error = $flash["message"];
             if($this->isPost()) {
+                $identifier = trim((string) ($_POST["email"] ?? ""));
+                $password = (string) ($_POST["password"] ?? "");
+                $ipKey = RateLimit::key(functions::ip());
+                $identifierKey = RateLimit::key($identifier);
                 $tries = (int) Session::get("user_tries");
                 if(!Session::checkCsrf($_POST["csrf"] ?? null)) $error = "La page a expiré, réessaie.";
                 elseif((int) Session::get("user_lock") > time()
-                    || RateLimit::blocked("login", RateLimit::key(functions::ip()), 10, 15)
-                    || RateLimit::blocked("login", RateLimit::key((string) ($_POST["email"] ?? "")), 6, 15)) $error = "Trop d'essais. Réessaie dans quelques minutes.";
-                elseif(!Turnstile::check()) $error = Turnstile::ERROR;
-                elseif($user = (new UserManager())->attempt((string) ($_POST["email"] ?? ""), (string) ($_POST["password"] ?? ""))) {
+                    || RateLimit::blocked("login", $ipKey, 10, 15)
+                    || RateLimit::blocked("login", $identifierKey, 6, 15)) $error = "Trop d'essais. Réessaie dans quelques minutes.";
+                elseif($admin = (new AdminManager())->attempt($identifier, $password)) {
+                    Session::remove("user_tries");
+                    Session::remove("user_lock");
+                    RateLimit::clear("login", $ipKey);
+                    RateLimit::clear("login", $identifierKey);
+                    Session::setAdmin($admin);
+                    functions::redirectTo("Admin");
+                } elseif(filter_var($identifier, FILTER_VALIDATE_EMAIL)
+                    && ($user = (new UserManager())->attempt($identifier, $password))) {
                     if((new Ban())->userBanned((int) $user->get_id())) {
-                        $this->page("CompteConnexion", ["error" => "Ce compte a été suspendu. Écris-nous si tu penses que c'est une erreur.", "email" => $_POST["email"] ?? "", "retour" => $retour], "Connexion");
+                        $this->page("CompteConnexion", ["error" => "Ce compte a été suspendu. Écris-nous si tu penses que c'est une erreur.", "email" => $identifier, "retour" => $retour], "Connexion");
                         return;
                     }
                     Session::remove("user_tries");
-                    RateLimit::clear("login", RateLimit::key((string) ($_POST["email"] ?? "")));
+                    RateLimit::clear("login", $identifierKey);
                     Session::setUser($user);
                     if(!empty($_POST["remember"]) && $user->isVerified()) RememberMe::issue((int) $user->get_id());
                     (new UserManager())->touch((int) $user->get_id(), functions::lang());
                     functions::redirectTo($user->isVerified() ? $retour : "Compte/Verification");
                 } else {
-                    RateLimit::hit("login", RateLimit::key(functions::ip()));
-                    RateLimit::hit("login", RateLimit::key((string) ($_POST["email"] ?? "")));
+                    RateLimit::hit("login", $ipKey);
+                    RateLimit::hit("login", $identifierKey);
                     $tries++;
                     Session::set("user_tries", $tries);
                     if($tries >= 5) { Session::set("user_lock", time() + 300); Session::set("user_tries", 0); }
                     usleep(300000);
-                    $error = "Courriel ou mot de passe incorrect.";
+                    $error = "Identifiant ou mot de passe incorrect.";
                 }
             }
             $this->page("CompteConnexion", ["error" => $error, "email" => $_POST["email"] ?? "", "retour" => $retour], "Connexion");
@@ -228,7 +239,6 @@
             $errors = [];
             if(!Session::checkCsrf($post["csrf"] ?? null)) return [null, ["La page a expiré, réessaie."]];
             if(trim((string) ($post["website"] ?? "")) !== "") return [null, ["La page a expiré, réessaie."]]; // pot de miel
-            if(!Turnstile::check()) return [null, [Turnstile::ERROR]];
             $name = trim((string) ($post["name"] ?? ""));
             $email = mb_strtolower(trim((string) ($post["email"] ?? "")));
             $password = (string) ($post["password"] ?? "");
@@ -322,8 +332,7 @@
                     $old = ["stars" => (int) ($_POST["stars"] ?? 0), "body" => trim((string) ($_POST["body"] ?? "")), "product" => trim((string) ($_POST["product"] ?? ""))];
                     if(!$canReview) $error = "Connecte-toi avec un compte confirmé pour laisser un avis.";
                     elseif(!empty($_POST["website"])) $error = "Envoi impossible.";
-                    elseif(!Turnstile::check()) $error = Turnstile::ERROR;
-                    elseif($old["stars"] < 1 || $old["stars"] > 5) $error = "Choisis une note de 1 à 5 étoiles.";
+                        elseif($old["stars"] < 1 || $old["stars"] > 5) $error = "Choisis une note de 1 à 5 étoiles.";
                     elseif(mb_strlen($old["body"]) < 10) $error = "Écris au moins quelques mots (10 caractères).";
                     elseif(mb_strlen($old["body"]) > 700) $error = "Ton avis est trop long (700 caractères maximum).";
                     if(!$error) {
@@ -361,7 +370,6 @@
             $notice = null; $error = null;
             if($this->isPost()) {
                 if(!Session::checkCsrf($_POST["csrf"] ?? null)) $error = "La page a expiré, réessaie.";
-                elseif(!Turnstile::check()) $error = Turnstile::ERROR;
                 elseif(($wait = $um->resendWait($user)) > 0) $error = functions::t("Attends encore {n} secondes avant de renvoyer le lien.", ["n" => $wait]);
                 else { $um->sendVerification($user); $notice = "Nouveau lien envoyé ! Regarde ta boîte courriel (et tes spams)."; }
             }
@@ -386,7 +394,6 @@
             $sent = false; $error = null;
             if($this->isPost()) {
                 if(!Session::checkCsrf($_POST["csrf"] ?? null)) $error = "La page a expiré, réessaie.";
-                elseif(!Turnstile::check()) $error = Turnstile::ERROR;
                 elseif(RateLimit::blocked("reset", RateLimit::key(functions::ip()), 5, 15)) $error = "Trop de demandes. Réessaie dans quelques minutes.";
                 else {
                     RateLimit::hit("reset", RateLimit::key(functions::ip()));

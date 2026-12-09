@@ -66,6 +66,7 @@
                 http_response_code(503);
                 die('<!DOCTYPE html><meta charset="utf-8"><title>Site indisponible</title><p style="font-family:sans-serif;padding:40px">Le site est momentanément indisponible. Réessaie dans quelques minutes.</p>');
             } catch(Exception $e) {
+                if($e->getMessage() !== "404") return $this->serverError($e);
                 if(!defined("LANGUAGE")) define("LANGUAGE", DEFAULT_LANGUAGE);
                 http_response_code(404);
                 $view = new View("Error", "site");
@@ -74,6 +75,15 @@
                     "settings" => (new SettingManager())->getAllSafe(),
                     "active" => ""
                 ], true, functions::t("Page introuvable"));
+            } catch(Throwable $e) {
+                return $this->serverError($e);
             }
+        }
+
+        private function serverError(Throwable $e) {
+            error_log("SpxrxDesign fatal route error: ".$e->getMessage());
+            http_response_code(500);
+            header("Content-Type: text/html; charset=utf-8");
+            die('<!DOCTYPE html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erreur temporaire · SpxrxDesign</title><link rel="stylesheet" href="/assets/css/site.css"><link rel="stylesheet" href="/assets/css/v1.css"></head><body class="server-error-page"><main class="server-error"><p class="kicker">SpxrxDesign</p><h1>Une erreur est survenue</h1><p>La page n’a pas pu être chargée. Réessaie dans quelques instants.</p><a class="btn btn-pink" href="/fr/">Retour à l’accueil</a></main></body></html>');
         }
     }

@@ -1066,4 +1066,12 @@
         "Traiter" => "Resolve",
         "Ignorer" => "Dismiss",
         "Profils membres" => "Member profiles",
+        "Vérifier l'orthographe" => "Check spelling",
+        "Pour vérifier ton texte, il sera transmis à LanguageTool, un correcteur externe gratuit. Rien n'est publié sans ton accord." => "To check your text, it will be sent to LanguageTool, a free external spelling checker. Nothing is published without your approval.",
+        "Ton texte" => "Your text",
+        "Proposition corrigée" => "Suggested correction",
+        "Valider et publier la version corrigée" => "Approve and publish the corrected version",
+        "Méthode non autorisée." => "Method not allowed.",
+        "Écris au moins 10 caractères avant la vérification." => "Write at least 10 characters before checking.",
+        "La correction est indisponible pour le moment. Tu peux quand même publier ton avis sans correction." => "Correction is currently unavailable. You can still submit your review without it.",
     ];

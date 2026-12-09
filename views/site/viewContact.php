@@ -18,7 +18,7 @@ $rows = [
         <h1 class="page-title reveal"><?= $t("Parlons de") ?> <span class="outline"><?= $t("ton projet") ?></span></h1>
         <p class="lead reveal"><?= $t("Envoie ta demande : on en discute ensuite directement ici, dans ta messagerie. Tu reçois un courriel quand je te réponds.") ?></p>
         <?php [$dispo, $dispoLabel, $dispoNote] = functions::availability($s); ?>
-        <p class="dispo dispo-<?= $dispo ?> reveal" role="status"><span class="dot" aria-hidden="true"></span><?= functions::e($dispoLabel) ?><?= $dispoNote !== "" ? " · ".functions::e($dispoNote) : "" ?><?= $dispo === "complet" ? " — ".$t("tu peux quand même envoyer ta demande, elle sera traitée dès que possible.") : "" ?></p>
+        <p class="dispo dispo-<?= $dispo ?> reveal" role="status"><?= functions::e($dispoLabel) ?><?= $dispoNote !== "" ? " · ".functions::e($dispoNote) : "" ?><?= $dispo === "complet" ? " — ".$t("tu peux quand même envoyer ta demande, elle sera traitée dès que possible.") : "" ?></p>
     </div>
 </section>
 
@@ -63,7 +63,6 @@ $rows = [
             <label class="field"><?= $t("Fichier (optionnel)") ?> <small><?= $t("logo, photos, exemples — 15 Mo max") ?></small><input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,application/zip,.zip"></label>
         </div>
         <div class="hp" aria-hidden="true"><label><?= $t("Ne pas remplir") ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<?= Turnstile::widget() ?>
         <div><button class="btn btn-pink" type="submit"><?= $t("Envoyer ma demande") ?></button></div>
     </form>
     <?php endif; ?>

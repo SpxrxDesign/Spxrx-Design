@@ -1,5 +1,12 @@
 <?php $t = fn($text) => functions::t($text); ?>
 <header class="head"><div><span class="kicker"><?= $t("MODÉRATION") ?></span><h1><?= $t("Profils des membres") ?></h1><p><?= $t("Recherche, consultation et masquage des pages personnelles. Cette section est réservée au mode Super Admin.") ?></p></div></header>
+<section class="card profile-feature-card">
+    <div class="card-top"><div><h2>Profils personnels</h2><p><?= $profilesEnabled ? "Les membres peuvent créer et publier leur page personnelle." : "La fonction est désactivée : les membres ne voient plus Mon profil et les pages publiques sont masquées." ?></p></div><span class="pill <?= $profilesEnabled ? "on" : "off" ?>"><?= $profilesEnabled ? "Activé" : "Désactivé" ?></span></div>
+    <form method="post" action="<?= functions::url("Admin/Profils") ?>" class="profile-feature-actions">
+        <?= functions::csrfField() ?><input type="hidden" name="action" value="feature"><input type="hidden" name="enabled" value="<?= $profilesEnabled ? "0" : "1" ?>">
+        <button class="btn <?= $profilesEnabled ? "btn-line" : "btn-pink" ?>" type="submit"><?= $profilesEnabled ? "Désactiver pour tous les membres" : "Réactiver les profils" ?></button>
+    </form>
+</section>
 <section class="card">
     <form class="inline" method="get" action="<?= functions::url("Admin/Profils") ?>">
         <label class="field search"><?= $t("Rechercher un membre") ?><input type="search" name="q" value="<?= functions::e($query ?? "") ?>" placeholder="<?= functions::e($t("Pseudo, nom ou courriel")) ?>"></label>

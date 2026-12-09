@@ -185,8 +185,6 @@
                 $password = (string) ($_POST["password"] ?? "");
                 if(!Session::checkCsrf($_POST["csrf"] ?? null)) {
                     $error = "La session a expiré, réessaie.";
-                } elseif(!Turnstile::check()) {
-                    $error = Turnstile::ERROR;
                 } elseif($firstRun) {
                     $confirm = (string) ($_POST["password_confirm"] ?? "");
                     if(!preg_match('/^[A-Za-z0-9_.-]{3,50}$/', $username)) $error = "L'identifiant doit faire 3 à 50 caractères (lettres, chiffres, _ . -).";
@@ -635,10 +633,17 @@
             $manager = new ProfileManager();
             if($this->isPost()) {
                 $this->requirePost();
+                $action = (string) ($_POST["action"] ?? "");
+                if($action === "feature") {
+                    $enabled = (($_POST["enabled"] ?? "") === "1") ? "1" : "0";
+                    (new SettingManager())->saveMany(["profiles_enabled" => $enabled]);
+                    $this->flash("success", $enabled === "1" ? "Les profils personnels sont activés." : "Les profils personnels sont désactivés pour les membres.");
+                    functions::redirectTo("Admin/Profils");
+                    return;
+                }
                 try {
                     $id = filter_var($_POST["id"] ?? null, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
                     if(!$id) throw new InvalidArgumentException("Profil introuvable.");
-                    $action = (string) ($_POST["action"] ?? "");
                     if(in_array($action, ["report_review", "report_dismiss"], true)) {
                         if(!$manager->updateReport((int) $id, $action === "report_review" ? "reviewed" : "dismissed")) throw new InvalidArgumentException("Signalement introuvable ou déjà traité.");
                         $this->flash("success", "Signalement traité.");
@@ -651,7 +656,8 @@
                 functions::redirectTo("Admin/Profils");
             }
             $query = trim(mb_substr((string) ($_GET["q"] ?? ""), 0, 120));
-            $this->view("Profils", ["profiles" => $manager->adminList($query), "reports" => $manager->reportList(), "query" => $query], "Profils des membres", "profils");
+            $settings = (new SettingManager())->getAllSettings();
+            $this->view("Profils", ["profiles" => $manager->adminList($query), "reports" => $manager->reportList(), "query" => $query, "profilesEnabled" => ($settings["profiles_enabled"] ?? "1") === "1"], "Profils des membres", "profils");
         }
 
         private function planning() {

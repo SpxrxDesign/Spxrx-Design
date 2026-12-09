@@ -11,6 +11,8 @@
         "avis" => [$t("Mon avis"), "star", "Compte/Avis"],
         "compte" => [$t("Mon compte"), "user", "Compte"],
     ];
+    $settings = (new SettingManager())->getAllSafe();
+    if(($settings["profiles_enabled"] ?? "1") !== "1") unset($menu["profil"]);
     $name = (string) ($me["name"] ?? "");
 ?>
 <!DOCTYPE html>

@@ -6,8 +6,8 @@ class SecurityHeaders {
   header('Referrer-Policy: strict-origin-when-cross-origin');
   header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
   // Content-Security-Policy : mode test par défaut (CSP_ENFORCE = false dans defines.php), puis blocage une fois vérifié
-  $csp = "default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       . "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.discordapp.com; frame-src https://challenges.cloudflare.com; "
+  $csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       . "font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.discordapp.com; "
        . "connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'";
   header((defined('CSP_ENFORCE') && CSP_ENFORCE ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only').': '.$csp);
   header('X-Frame-Options: SAMEORIGIN');

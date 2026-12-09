@@ -142,7 +142,6 @@ $recapLabels = [
             <label class="vcheck"><input type="checkbox" name="express" value="1" data-r="express"<?= $b["express"] ? " checked" : "" ?>><span><?= $t("Livraison express 24/48 h") ?> <small class="hint"><?= $t("+{pct} % sur le prix, selon les places disponibles", ["pct" => $express]) ?></small></span></label>
             <?php endif; ?>
             <div class="hp" aria-hidden="true"><label><?= $t("Ne pas remplir") ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<?= Turnstile::widget() ?>
             <div><button class="btn btn-pink" type="submit"><?= $t("Envoyer ma demande") ?></button></div>
         </section>
     </form>

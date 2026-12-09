@@ -17,7 +17,7 @@ $__active = $__p["active"];
 <section class="planning<?= $__compact ? " planning-compact card" : "" ?>" aria-labelledby="planning-t">
     <div class="planning-head">
         <h2 id="planning-t" class="planning-title"><?= functions::e($planningTitle ?? $t("Planning en direct")) ?></h2>
-        <p class="dispo dispo-<?= $__state ?>" role="status"><span class="dot" aria-hidden="true"></span><?= functions::e($__label) ?></p>
+        <p class="dispo dispo-<?= $__state ?>" role="status"><?= functions::e($__label) ?></p>
     </div>
     <dl class="planning-facts">
         <?php if($__active !== null): ?>
@@ -54,7 +54,7 @@ $__active = $__p["active"];
     // Liste d'attente : seulement quand le planning automatique est complet
     $__msg = ["ok" => "C'est noté : tu recevras un courriel dès qu'une place se libère.", "deja" => "Tu es déjà sur la liste d'attente.",
               "invalide" => "Ce courriel n'est pas valide.", "trop" => "Trop d'essais, réessaie dans une heure.", "expire" => "La page a expiré, réessaie.",
-              "captcha" => "La vérification anti-robot a échoué, réessaie.", "erreur" => "Ça n'a pas marché, réessaie plus tard."][(string) ($_GET["attente"] ?? "")] ?? null;
+              "erreur" => "Ça n'a pas marché, réessaie plus tard."][(string) ($_GET["attente"] ?? "")] ?? null;
     ?>
     <?php if($__msg): ?><p class="alert alert-<?= ($_GET["attente"] ?? "") === "ok" || ($_GET["attente"] ?? "") === "deja" ? "success" : "error" ?>" role="status"><?= $t($__msg) ?></p><?php endif; ?>
     <?php if($__p["state"] === "complet" && $__p["capacity"] !== null && ($_GET["attente"] ?? "") !== "ok"): ?>
@@ -66,7 +66,6 @@ $__active = $__p["active"];
             <button class="btn btn-pink" type="submit"><?= $t("M'avertir") ?></button>
         </div>
         <div class="hp" aria-hidden="true"><label><?= $t("Ne pas remplir") ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <?= Turnstile::widget() ?>
-    </form>
+            </form>
     <?php endif; ?>
 </section>

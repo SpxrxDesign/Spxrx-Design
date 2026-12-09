@@ -61,7 +61,6 @@
         private function submit(User $user) {
             if(!Session::checkCsrf($_POST["csrf"] ?? null)) return ["La page a expiré, réessaie."];
             if(trim((string) ($_POST["website"] ?? "")) !== "") return ["La page a expiré, réessaie."];
-            if(!Turnstile::check()) return [Turnstile::ERROR];
 
             $message = trim((string) ($_POST["message"] ?? ""));
             $deadline = trim((string) ($_POST["deadline"] ?? ""));

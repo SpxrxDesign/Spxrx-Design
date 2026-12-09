@@ -9,7 +9,6 @@
         <?php if($error): ?><div class="alert alert-error" role="alert"><?= functions::e($t($error)) ?></div><?php endif; ?>
         <form method="post" action="<?= functions::url("Compte/Verification") ?>">
             <?= functions::csrfField() ?>
-<?= Turnstile::widget() ?>
             <button class="btn btn-outline" type="submit" style="width: 100%;"><?= $t("Renvoyer le lien") ?></button>
         </form>
         <div class="auth-links">

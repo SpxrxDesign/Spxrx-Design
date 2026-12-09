@@ -21,7 +21,6 @@ class GuestLead {
         $errors=[];
         if(!Session::checkCsrf(is_string($data['csrf']??null)?$data['csrf']:null)) $errors[]='La page a expiré, réessaie.';
         if(Showcase::text($data,'website')!=='') $errors[]='La demande ne peut pas être envoyée.';
-        if(!Turnstile::check()) $errors[]=Turnstile::ERROR;
         if($name==='' || mb_strlen($name)>80) $errors[]='Indique ton nom (80 caractères maximum).';
         if(!filter_var($email,FILTER_VALIDATE_EMAIL) || strlen($email)>254 || preg_match('/[\r\n]/',$email)) $errors[]='Indique un courriel valide.';
         if(mb_strlen($message)<10 || mb_strlen($message)>5000) $errors[]='Décris ton projet en 10 à 5000 caractères.';

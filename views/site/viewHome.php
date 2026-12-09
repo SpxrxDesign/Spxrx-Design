@@ -16,7 +16,7 @@ $stack = array_slice(array_values(array_filter($featured, fn($p) => $p->cover())
     <div class="wrap hero-inner">
         <div class="hero-top reveal">
             <span class="tag"><?= functions::e(functions::setting($s, "hero_label")) ?></span>
-            <a class="dispo dispo-<?= $dispo ?>" href="<?= functions::url("Contact") ?>"><span class="dot" aria-hidden="true"></span><?= functions::e($dispoLabel) ?><?= $dispoNote !== "" ? " · ".functions::e($dispoNote) : "" ?></a>
+            <a class="dispo dispo-<?= $dispo ?>" href="<?= functions::url("Contact") ?>"><?= functions::e($dispoLabel) ?><?= $dispoNote !== "" ? " · ".functions::e($dispoNote) : "" ?></a>
         </div>
         <h1 class="hero-title">
             <span class="line reveal">Spxrx</span>

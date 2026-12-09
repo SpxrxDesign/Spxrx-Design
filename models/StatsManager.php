@@ -43,10 +43,8 @@ class StatsManager extends Model {
         return $base;
     }
 
-    /** IP réelle du visiteur (derrière Cloudflare : l'en-tête CF-Connecting-IP) */
+    /** Adresse IP du visiteur, fournie par le serveur web */
     public static function ip() : string {
-        $cf = (string) ($_SERVER["HTTP_CF_CONNECTING_IP"] ?? "");
-        if($cf !== "" && !empty($_SERVER["HTTP_CF_RAY"]) && filter_var($cf, FILTER_VALIDATE_IP)) return $cf;
         return functions::ip();
     }
 
@@ -152,9 +150,9 @@ class StatsManager extends Model {
         return "Autre";
     }
 
-    /** Pays si l'hébergeur ou Cloudflare le fournit (sinon vide) */
+    /** Code du pays si l'hébergeur le fournit (sinon vide) */
     public static function country() : ?string {
-        foreach(["HTTP_CF_IPCOUNTRY", "GEOIP_COUNTRY_CODE", "HTTP_X_COUNTRY_CODE", "MM_COUNTRY_CODE"] as $k) {
+        foreach(["GEOIP_COUNTRY_CODE", "HTTP_X_COUNTRY_CODE", "MM_COUNTRY_CODE"] as $k) {
             $c = strtoupper((string) ($_SERVER[$k] ?? ""));
             if(preg_match('/^[A-Z]{2}$/', $c) && $c !== "XX" && $c !== "T1") return $c;
         }

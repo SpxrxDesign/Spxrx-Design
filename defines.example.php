@@ -34,9 +34,8 @@ define('DISCORD_BACKUP_WEBHOOK', getenv('SPX_DISCORD_BACKUP_WEBHOOK') !== false 
 define('CSP_ENFORCE', getenv('SPX_CSP_ENFORCE') === '1');
 define('DISCORD_UPDATES_WEBHOOK', getenv('SPX_DISCORD_UPDATES_WEBHOOK') !== false ? getenv('SPX_DISCORD_UPDATES_WEBHOOK') : '');
 
-// ─── Captcha Cloudflare Turnstile (inscription, connexion, mot de passe oublié, demandes, avis, admin) ───
-define('TURNSTILE_SITE_KEY', getenv('SPX_TURNSTILE_SITE_KEY') !== false ? getenv('SPX_TURNSTILE_SITE_KEY') : '');
-define('TURNSTILE_SECRET_KEY', getenv('SPX_TURNSTILE_SECRET_KEY') !== false ? getenv('SPX_TURNSTILE_SECRET_KEY') : '');
+
+
 
 define('POWERED_BY_URL', 'https://sanna.studio');
 

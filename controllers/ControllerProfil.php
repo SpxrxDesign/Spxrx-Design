@@ -3,6 +3,11 @@
 class ControllerProfil extends Controller {
     public function __construct(array $url) {
         Session::start();
+        $settings = (new SettingManager())->getAllSafe();
+        if(($settings["profiles_enabled"] ?? "1") !== "1") {
+            if(($url[0] ?? "") === "ProfilPublic" || ($url[1] ?? "") === "Signaler") return $this->notFound();
+            return functions::redirectTo("Espace");
+        }
         if(($url[0] ?? "") === "ProfilPublic") return $this->publicProfile((string) ($url[1] ?? ""));
         if(($url[1] ?? "") === "Signaler" && count($url) === 3) return $this->reportPublic((string) $url[2]);
         if(count($url) > 2) return $this->notFound();

@@ -568,3 +568,82 @@ document.querySelectorAll("[data-pcar]").forEach(function (box) {
   track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { go(1); e.preventDefault(); } else if (e.key === "ArrowLeft") { go(-1); e.preventDefault(); } });
   window.addEventListener("resize", sync); sync();
 });
+
+/* Avis : proposer une correction française avant la publication, uniquement à la demande. */
+(function () {
+  var form = document.querySelector("[data-review-form]");
+  if (!form) return;
+  var text = form.querySelector("[data-review-text]");
+  var check = form.querySelector("[data-review-correct]");
+  var result = form.querySelector("[data-review-result]");
+  var status = form.querySelector("[data-review-status]");
+  var compare = form.querySelector("[data-review-comparison]");
+  var before = form.querySelector("[data-review-before]");
+  var after = form.querySelector("[data-review-after]");
+  var accept = form.querySelector("[data-review-accept]");
+  if (!text || !check || !result || !status || !compare || !before || !after || !accept) return;
+
+  check.addEventListener("click", async function () {
+    if (text.value.trim().length < 10 || text.value.length > 700) {
+      result.hidden = false;
+      status.textContent = document.documentElement.lang === "en" ? "Write at least 10 characters before checking." : "Écris au moins 10 caractères avant la vérification.";
+      text.focus();
+      return;
+    }
+    check.disabled = true;
+    result.hidden = false;
+    compare.hidden = true;
+    accept.hidden = true;
+    status.textContent = document.documentElement.lang === "en" ? "Checking spelling and grammar…" : "Vérification de l'orthographe et de la grammaire…";
+
+    try {
+      var body = new URLSearchParams();
+      body.set("text", text.value);
+      body.set("csrf", (form.querySelector("input[name=csrf]") || {}).value || "");
+      var response = await fetch(form.dataset.correctionUrl, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "fetch" },
+        body: body.toString()
+      });
+      var data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || "Correction indisponible.");
+
+      var corrected = text.value;
+      var matches = Array.isArray(data.matches) ? data.matches.slice().sort(function (a, b) { return b.offset - a.offset; }) : [];
+      var lastStart = corrected.length + 1;
+      matches.forEach(function (match) {
+        var start = Number(match.offset), length = Number(match.length);
+        var suggestion = Array.isArray(match.replacements) ? match.replacements[0] : "";
+        if (!Number.isInteger(start) || !Number.isInteger(length) || start < 0 || length < 1 || start + length > corrected.length || start + length > lastStart || typeof suggestion !== "string") return;
+        corrected = corrected.slice(0, start) + suggestion + corrected.slice(start + length);
+        lastStart = start;
+      });
+
+      if (corrected === text.value) {
+        status.textContent = document.documentElement.lang === "en" ? "No spelling or grammar corrections suggested." : "Aucune correction d'orthographe ou de grammaire proposée.";
+        return;
+      }
+      before.textContent = text.value;
+      after.textContent = corrected;
+      compare.hidden = false;
+      accept.hidden = false;
+      status.textContent = document.documentElement.lang === "en" ? "Review the suggestion below. Nothing is published automatically." : "Regarde la proposition ci-dessous. Rien n'est publié automatiquement.";
+      accept.onclick = function () {
+        text.value = corrected;
+        status.textContent = document.documentElement.lang === "en" ? "Submitting the corrected review…" : "Envoi de l'avis corrigé…";
+        form.requestSubmit();
+      };
+    } catch (error) {
+      status.textContent = error.message || (document.documentElement.lang === "en" ? "Correction is unavailable. You can still publish without it." : "La correction est indisponible. Tu peux quand même publier sans correction.");
+    } finally {
+      check.disabled = false;
+    }
+  });
+
+  text.addEventListener("input", function () {
+    result.hidden = true;
+    compare.hidden = true;
+    accept.hidden = true;
+  });
+})();

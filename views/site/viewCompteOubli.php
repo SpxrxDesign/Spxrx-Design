@@ -12,7 +12,6 @@
             <form class="form" method="post" action="<?= functions::url("Compte/MotDePasse") ?>">
                 <?= functions::csrfField() ?>
                 <label class="field"><?= $t("Courriel") ?><input type="email" name="email" required autocomplete="email"></label>
-<?= Turnstile::widget() ?>
                 <button class="btn btn-pink" type="submit"><?= $t("Envoyer le lien") ?></button>
             </form>
         <?php endif; ?>

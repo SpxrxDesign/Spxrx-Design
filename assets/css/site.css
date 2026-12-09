@@ -150,7 +150,6 @@ ul, ol { margin: 0; padding: 0; }
   font-size: 14px; font-weight: 600; text-decoration: none;
   background: var(--ok-bg); color: var(--ok);
 }
-.dispo .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex: none; box-shadow: 0 0 0 0 currentColor; animation: pulse 2s infinite; }
 .dispo-limite { background: var(--warn-bg); color: var(--warn); }
 .dispo-complet { background: var(--danger-bg); color: var(--danger); }
 .dispo-complet .dot { animation: none; }
@@ -556,12 +555,13 @@ ul, ol { margin: 0; padding: 0; }
 .field textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
 .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .8; }
 .field input:hover, .field textarea:hover { border-color: color-mix(in srgb, var(--line-strong) 45%, var(--line)); }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 77, 166, .2); }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--pink); box-shadow: 0 0 0 4px rgba(255, 77, 166, .2); }
+.field select { appearance: none; padding-right: 46px; background-color: var(--surface); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF4DA6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; color-scheme: dark; cursor: pointer; }
+.field select option { background: var(--surface); color: var(--text); }
 .field input[type="file"] { padding: 10px; font-size: 14px; }
 .field input[type="file"]::file-selector-button { margin-right: 12px; padding: 8px 14px; border-radius: 999px; border: 0; background: var(--text); color: var(--bg); font-weight: 700; cursor: pointer; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-.cf-turnstile { min-height: 65px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); font-weight: 600; cursor: pointer; user-select: none; transition: border-color .2s, background-color .2s, color .2s; }
@@ -706,6 +706,15 @@ ul, ol { margin: 0; padding: 0; }
 .rv-cta { display: flex; flex-direction: column; gap: 16px; }
 .rv-cta p { color: var(--muted); }
 .rv-note { color: var(--muted); font-size: 14px; }
+.rv-correction { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.rv-correction-result { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.rv-correction-result[hidden], .rv-correction-columns[hidden] { display: none; }
+.rv-correction-status { margin: 0; color: var(--muted); line-height: 1.5; }
+.rv-correction-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rv-correction-columns > div { min-width: 0; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.rv-correction-columns strong { display: block; margin-bottom: 8px; }
+.rv-correction-columns p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+@media (max-width: 600px) { .rv-correction-columns { grid-template-columns: 1fr; } }
 .rv-pick { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
 .rv-pick legend { width: 100%; }
 .rv-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -749,6 +758,12 @@ ul, ol { margin: 0; padding: 0; }
 .powered img { width: 110px; height: auto; opacity: .85; transition: opacity .2s; }
 .powered:hover img { opacity: 1; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+
+/* Erreur serveur de secours */
+.server-error-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); }
+.server-error { width: min(100%, 680px); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: clamp(28px, 6vw, 64px); border: 1.5px solid var(--pink); border-radius: var(--radius); background: var(--surface); }
+.server-error h1 { font-family: var(--display); font-size: clamp(32px, 6vw, 56px); font-weight: 900; line-height: 1; }
+.server-error p:not(.kicker) { color: var(--muted); }
 
 /* ---------- Messagerie (liste de conversations, si incluse dans le site) ---------- */
 .conv-list { display: flex; flex-direction: column; gap: 8px; }
@@ -1075,7 +1090,7 @@ ul, ol { margin: 0; padding: 0; }
 .site-header .icon-btn { background: var(--surface); }
 .site-header .icon-btn:hover { background: var(--surface-2); border-color: var(--accent-text); }
 .site-header .nav a:not(.nav-cta) { transition: background-color .2s, color .2s; }
-.site-header .nav a.active:not(.nav-cta) { background: var(--surface-2); }
+.site-header .nav a.active:not(.nav-cta) { background: transparent; }
 .site-header .nav a.active::after { left: 16px; right: 16px; bottom: 5px; border-radius: 2px; }
 .site-header .lang-menu { z-index: 55; max-width: calc(100vw - 24px); }
 @media (min-width: 1081px) {
@@ -1195,19 +1210,20 @@ ul, ol { margin: 0; padding: 0; }
 .pcar-btn:disabled { opacity: .35; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .pcar-track { scroll-behavior: auto; } .pcar-card img { transition: none; } }
 
-/* Navigation simplifiée : repère actif en capsule allongée et soulignement rose. */
+/* Navigation simplifiée : aucun contour autour de l’onglet actif, seulement un trait rose. */
 .site-header .nav a:not(.nav-cta) {
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   padding-inline: clamp(14px, 1.2vw, 22px);
 }
 .site-header .nav a:hover:not(.nav-cta) { background: transparent; color: var(--text); }
 .site-header .nav a.active:not(.nav-cta),
 .site-header .nav a[aria-current="page"]:not(.nav-cta) {
   background: transparent;
-  border-color: var(--line-strong);
+  border-color: transparent;
 }
-.site-header .nav a.active::after {
+.site-header .nav a.active::after,
+.site-header .nav a[aria-current="page"]:not(.nav-cta)::after {
   display: block;
   left: 22px;
   right: 22px;
@@ -1224,18 +1240,21 @@ ul, ol { margin: 0; padding: 0; }
     align-self: flex-start;
     min-height: 52px;
     padding: 14px 22px;
-    border: 1px solid transparent;
-    border-bottom-color: var(--line);
+    border: 0;
+    border-bottom: 1px solid var(--line);
     border-radius: 0;
     background: transparent;
   }
   .site-header .nav a.active:not(.nav-cta),
   .site-header .nav a[aria-current="page"]:not(.nav-cta) {
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    border-radius: 0;
     background: transparent;
     color: var(--text);
   }
+  .site-header .nav a.active::after,
+  .site-header .nav a[aria-current="page"]:not(.nav-cta)::after { bottom: 2px; }
 }
 
 /* Ajustements mobile communs aux pages publiques. */
@@ -1286,7 +1305,7 @@ ul, ol { margin: 0; padding: 0; }
   .site-header .nav { padding: 18px 16px max(24px, env(safe-area-inset-bottom)); }
   .site-header .nav a:not(.nav-cta) { width: fit-content; min-width: min(100%, 190px); max-width: 100%; min-height: 50px; padding: 12px 20px; border: 1px solid transparent; border-bottom-color: var(--line); border-radius: 0; }
   .site-header .nav a.active:not(.nav-cta),
-  .site-header .nav a[aria-current="page"]:not(.nav-cta) { border: 1px solid var(--line-strong); border-radius: 999px; }
+  .site-header .nav a[aria-current="page"]:not(.nav-cta) { border: 0; border-bottom: 1px solid transparent; border-radius: 0; background: transparent; }
   .site-header .nav a.active::after { left: 22px; right: 22px; bottom: 2px; }
   .site-header .nav .nav-cta { margin-top: 12px; }
   .page-title { font-size: clamp(38px, 11vw, 64px); }

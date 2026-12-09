@@ -13,7 +13,6 @@
             <label class="field"><?= $t("Courriel") ?><input type="email" name="email" required maxlength="190" autocomplete="email" value="<?= functions::e($old["email"]) ?>"></label>
             <label class="field"><?= $t("Mot de passe") ?> <small><?= $t("(8 caractères minimum)") ?></small><input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
             <div class="hp" aria-hidden="true"><label><?= $t("Ne pas remplir") ?><input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<?= Turnstile::widget() ?>
             <button class="btn btn-pink" type="submit"><?= $t("Créer mon compte") ?></button>
         </form>
         <?php if(DiscordLogin::configured()): ?>
